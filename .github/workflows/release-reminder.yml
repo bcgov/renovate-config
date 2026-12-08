@@ -72,7 +72,7 @@ jobs:
 
       - name: Notify CODEOWNERS via Issue
         if: steps.check_commits.outputs.should_notify == 'true'
-        uses: bcgov/actions/workflow-notifier@01c3fa1c94c8ccea526ce718b40d8a93bb0a2279 # v0.16.0
+        uses: bcgov/actions/workflow-notifier@92b2d30258fc67af14cdaa1b6ffddbf6dce86118 # v0.17.0
         with:
           title: ${{ steps.check_commits.outputs.title }}
           body: ${{ steps.check_commits.outputs.body }}
