@@ -558,6 +558,14 @@
       ]
     },
     {
+      "description": "Update the Poetry Python version constraint with the Python runtime. It is a range, so it has no digest to pin, and pinDigests made Renovate drop the update. Widen keeps versions the range already allows. See ADR-0006.",
+      "groupName": "python runtime",
+      "groupSlug": "python-runtime",
+      "matchPackageNames": ["containerbase/python-prebuild"],
+      "pinDigests": false,
+      "rangeStrategy": "widen"
+    },
+    {
       "description": "Group pytest",
       "groupName": "pytest",
       "matchManagers": [
