@@ -17,7 +17,7 @@ permissions:
 jobs:
   check-queue:
     name: Check Release Queue
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
 
     steps:
       - name: Checkout repository
