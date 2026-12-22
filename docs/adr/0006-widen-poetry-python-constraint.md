@@ -6,8 +6,9 @@
 
 ## Context
 
-Renovate never offered updates to the Poetry `python` constraint, such as
-`python = ">=3.13,<3.15"`. The preset sets `pinDigests: true` for Poetry, so
+Renovate dropped updates to Poetry `python` constraints written as version
+ranges, such as `python = ">=3.13,<3.15"`. Exact pins such as `3.14.2` were
+updated. The preset sets `pinDigests: true` for Poetry, so
 Renovate looked for a Git tag named after the new range, found none, and
 dropped the update. The CI Python version was still updated, in a PR that could
 not pass while the constraint excluded the new version
@@ -39,6 +40,8 @@ package name Renovate's Poetry manager gives the `python` constraint.
 - Repositories that cap Python on purpose will be offered updates, which
   automerge when checks pass. To keep a cap, disable
   `containerbase/python-prebuild` in the repository's own `packageRules`.
+- Exact pins such as `3.14.2` lose their digest updates, and their version
+  updates move from the `python dependencies` PR to the `python runtime` PR.
 - Base images can follow in a later PR, because floating tags such as
   `3.15-slim` restart the 7-day wait each time they are re-pushed.
 
