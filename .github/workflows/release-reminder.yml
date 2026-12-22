@@ -76,5 +76,4 @@ jobs:
         with:
           title: ${{ steps.check_commits.outputs.title }}
           body: ${{ steps.check_commits.outputs.body }}
-          labels: ""
-          notify_codeowners: "true"
+          notify_codeowners: always
