@@ -5,6 +5,7 @@ on:
     # Run on the first day of each month at 02:00 UTC
     - cron: "0 2 1 * *"
   workflow_dispatch:
+  pull_request:
 
 concurrency:
   group: ${{ github.workflow }}
@@ -77,3 +78,4 @@ jobs:
           title: ${{ steps.check_commits.outputs.title }}
           body: ${{ steps.check_commits.outputs.body }}
           notify_codeowners: always
+          dry_run: "true"
