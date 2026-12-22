@@ -566,7 +566,7 @@
       "rangeStrategy": "widen"
     },
     {
-      "description": "Widen requires-python (uv and other pyproject.toml projects) so versions a range already allows keep working while base images wait. See ADR-0006.",
+      "description": "Widen requires-python (projects with a committed uv.lock or pdm.lock) so versions a range already allows keep working while base images wait. See ADR-0006.",
       "matchDepTypes": ["requires-python"],
       "rangeStrategy": "widen"
     },

@@ -14,8 +14,8 @@ dropped the update. The CI Python version was still updated, in a PR that could
 not pass while the constraint excluded the new version
 (e.g. bcgov/nr-hydrometric-rating-curve#468).
 
-`requires-python`, used by uv and other `pyproject.toml` projects, has no digest
-lookup and was already updated in the Python runtime PR. The inherited
+`requires-python`, in projects with a committed `uv.lock` or `pdm.lock`, has no
+digest lookup and was already updated in the Python runtime PR. The inherited
 `replace` strategy changed `>=3.13,<3.15` to `>=3.15,<3.16`, though, which
 excludes images and `.python-version` files still waiting on 3.14.
 
@@ -48,10 +48,12 @@ rule sets only `rangeStrategy: widen` for the `requires-python` dependency type.
   `containerbase/python-prebuild` in the repository's own `packageRules`.
 - Exact pins such as `3.14.2` lose their digest updates, and their version
   updates move from the `python dependencies` PR to the `python runtime` PR.
-- Constraints that allow a single minor version, such as `==3.14.*`, cannot be
+- `==` constraints in `requires-python`, such as `==3.14.*`, are replaced, not
   widened. They still move ahead of images that are waiting.
-- Poetry projects that set `requires-python` in a `[project]` section are not
-  helped. Renovate's Poetry manager does not extract it.
+- `requires-python` is still not updated in projects that declare dependencies
+  without a `uv.lock` or `pdm.lock`, including Poetry projects with a
+  `[project]` section. Renovate's Poetry manager takes over those files and does
+  not extract it.
 - Base images can follow in a later PR, because floating tags such as
   `3.15-slim` restart the 7-day wait each time they are re-pushed.
 
