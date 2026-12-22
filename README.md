@@ -127,7 +127,7 @@ Consolidates and groups updates for infrastructure managers and GitHub Actions:
 ### Python Ecosystem
 - **Pinning:** Pin digests/SHAs for Python package managers (`pip_requirements`, `pip_setup`, `pipenv`, `poetry`, `uv`, `pep621`, `pip-compile`).
 - **Grouping:** Consolidates non-major dependencies into a single `python dependencies` PR.
-- **Python version:** Groups the interpreter version, base images and the Poetry `python` constraint into a single `python runtime` PR. The constraint is widened (e.g. `>=3.13,<3.15` to `>=3.13,<3.16`), not digest-pinned.
+- **Python version:** Groups the interpreter version, base images and the project's Python constraint (Poetry `python` or `requires-python`) into a single `python runtime` PR. Constraint ranges are widened (e.g. `>=3.13,<3.15` to `>=3.13,<3.16`), not replaced.
 - **Library Bundles:** Automatically groups related library updates for common Python stacks (e.g., FastAPI/Starlette/Uvicorn, Pytest/coverage/mock, SQLAlchemy/Alembic/SQLModel, Boto3/Botocore, Pydantic, AI/ML libraries like HuggingFace and LangChain, and Python linters like Ruff/Black/Flake8).
 
 ## Contributing
