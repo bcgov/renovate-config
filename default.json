@@ -233,8 +233,6 @@
       "description": "Pin JavaScript/TypeScript dependencies: Pin all digests/SHAs for supply chain security. This ensures reproducible builds and prevents dependency substitution attacks.",
       "matchManagers": [
         "npm",
-        "yarn",
-        "pnpm",
         "bun"
       ],
       "pinDigests": true
@@ -243,8 +241,6 @@
       "description": "Group Node.js ecosystem: Combine updates from all JavaScript managers (npm, yarn, pnpm, bun) into single PRs. JavaScript/TypeScript dependencies should be updated together to maintain compatibility.",
       "matchManagers": [
         "npm",
-        "yarn",
-        "pnpm",
         "bun"
       ],
       "matchUpdateTypes": [
@@ -292,8 +288,6 @@
       "groupName": "vite",
       "matchManagers": [
         "npm",
-        "yarn",
-        "pnpm",
         "bun"
       ],
       "matchPackageNames": [
@@ -306,8 +300,6 @@
       "groupName": "linters",
       "matchManagers": [
         "npm",
-        "yarn",
-        "pnpm",
         "bun"
       ],
       "matchPackageNames": [
@@ -321,8 +313,6 @@
       "groupName": "angular",
       "matchManagers": [
         "npm",
-        "yarn",
-        "pnpm",
         "bun"
       ],
       "matchPackageNames": [
@@ -335,8 +325,6 @@
       "groupName": "testing-library",
       "matchManagers": [
         "npm",
-        "yarn",
-        "pnpm",
         "bun"
       ],
       "matchPackageNames": [
@@ -348,8 +336,6 @@
       "groupName": "nestjs",
       "matchManagers": [
         "npm",
-        "yarn",
-        "pnpm",
         "bun"
       ],
       "matchPackageNames": [
@@ -365,8 +351,6 @@
       "groupName": "mui",
       "matchManagers": [
         "npm",
-        "yarn",
-        "pnpm",
         "bun"
       ],
       "matchPackageNames": [
@@ -378,8 +362,6 @@
       "groupName": "react-jsonschema-form",
       "matchManagers": [
         "npm",
-        "yarn",
-        "pnpm",
         "bun"
       ],
       "matchPackageNames": [
@@ -391,8 +373,6 @@
       "groupName": "redux",
       "matchManagers": [
         "npm",
-        "yarn",
-        "pnpm",
         "bun"
       ],
       "matchPackageNames": [
@@ -416,8 +396,6 @@
       "groupName": "vitest",
       "matchManagers": [
         "npm",
-        "yarn",
-        "pnpm",
         "bun"
       ],
       "matchPackageNames": [
@@ -430,8 +408,6 @@
       "groupName": "nextjs",
       "matchManagers": [
         "npm",
-        "yarn",
-        "pnpm",
         "bun"
       ],
       "matchPackageNames": [
@@ -445,8 +421,6 @@
       "groupName": "tanstack",
       "matchManagers": [
         "npm",
-        "yarn",
-        "pnpm",
         "bun"
       ],
       "matchPackageNames": [
@@ -458,8 +432,6 @@
       "groupName": "prisma",
       "matchManagers": [
         "npm",
-        "yarn",
-        "pnpm",
         "bun"
       ],
       "matchPackageNames": [
@@ -472,8 +444,6 @@
       "groupName": "drizzle",
       "matchManagers": [
         "npm",
-        "yarn",
-        "pnpm",
         "bun"
       ],
       "matchPackageNames": [
@@ -486,8 +456,6 @@
       "groupName": "tailwind",
       "matchManagers": [
         "npm",
-        "yarn",
-        "pnpm",
         "bun"
       ],
       "matchPackageNames": [
@@ -502,8 +470,6 @@
       "groupSlug": "opentelemetry-js",
       "matchManagers": [
         "npm",
-        "yarn",
-        "pnpm",
         "bun"
       ],
       "matchPackageNames": [
@@ -521,7 +487,6 @@
         "pip_setup",
         "pipenv",
         "poetry",
-        "uv",
         "pep621",
         "pip-compile"
       ],
@@ -534,7 +499,6 @@
         "pip_setup",
         "pipenv",
         "poetry",
-        "uv",
         "pep621",
         "pip-compile"
       ],
@@ -578,7 +542,6 @@
         "pip_setup",
         "pipenv",
         "poetry",
-        "uv",
         "pep621",
         "pip-compile"
       ],
@@ -600,7 +563,6 @@
         "pip_setup",
         "pipenv",
         "poetry",
-        "uv",
         "pep621",
         "pip-compile"
       ],
@@ -620,7 +582,6 @@
         "pip_setup",
         "pipenv",
         "poetry",
-        "uv",
         "pep621",
         "pip-compile"
       ],
@@ -643,7 +604,6 @@
         "pip_setup",
         "pipenv",
         "poetry",
-        "uv",
         "pep621",
         "pip-compile"
       ],
@@ -661,7 +621,6 @@
         "pip_setup",
         "pipenv",
         "poetry",
-        "uv",
         "pep621",
         "pip-compile"
       ],
@@ -683,7 +642,6 @@
         "pip_setup",
         "pipenv",
         "poetry",
-        "uv",
         "pep621",
         "pip-compile"
       ],
@@ -705,7 +663,6 @@
         "pip_setup",
         "pipenv",
         "poetry",
-        "uv",
         "pep621",
         "pip-compile"
       ],
@@ -726,7 +683,6 @@
         "pip_setup",
         "pipenv",
         "poetry",
-        "uv",
         "pep621",
         "pip-compile"
       ],
@@ -748,7 +704,6 @@
         "pip_setup",
         "pipenv",
         "poetry",
-        "uv",
         "pep621",
         "pip-compile"
       ],
@@ -764,7 +719,6 @@
         "pip_setup",
         "pipenv",
         "poetry",
-        "uv",
         "pep621",
         "pip-compile"
       ],

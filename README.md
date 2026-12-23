@@ -119,13 +119,13 @@ Consolidates and groups updates for infrastructure managers and GitHub Actions:
 - **Grouping:** Combines Maven and Gradle non-major updates into a single `java dependencies` PR. Also groups Spring Framework updates.
 
 ### JavaScript, TypeScript & Node.js Ecosystem
-- **Pinning:** Enforces SHA/digest pinning for package managers (`npm`, `yarn`, `pnpm`, `bun`).
+- **Pinning:** Enforces SHA/digest pinning for package managers (`npm`, `bun`). Renovate's `npm` manager also covers Yarn and pnpm.
 - **Grouping:** Consolidates non-major updates into a single `node dependencies` PR.
 - **Framework Bundles:** Automatically groups related library updates to prevent compilation errors (e.g., `@angular/*`, NestJS ecosystem, Vite, React Redux, Playwright, `@mui/*`, and frontend linters/Prettier/ESLint).
 - **Corepack:** Node.js 25+ no longer bundles Corepack, so `corepack@X.Y.Z` pins in Dockerfiles, GitHub Actions workflows, and `action.yml` files are upgraded and grouped with non-major Node.js runtime updates in the `node runtime` PR.
 
 ### Python Ecosystem
-- **Pinning:** Pin digests/SHAs for Python package managers (`pip_requirements`, `pip_setup`, `pipenv`, `poetry`, `uv`, `pep621`, `pip-compile`).
+- **Pinning:** Pin digests/SHAs for Python package managers (`pip_requirements`, `pip_setup`, `pipenv`, `poetry`, `pep621`, `pip-compile`). Renovate's `pep621` manager also covers uv.
 - **Grouping:** Consolidates non-major dependencies into a single `python dependencies` PR.
 - **Python version:** Groups the interpreter version, base images and the project's Python constraint (Poetry `python`, or `requires-python` with a committed `uv.lock` or `pdm.lock`) into a single `python runtime` PR. Constraint ranges are widened (e.g. `>=3.13,<3.15` to `>=3.13,<3.16`), not replaced.
 - **Library Bundles:** Automatically groups related library updates for common Python stacks (e.g., FastAPI/Starlette/Uvicorn, Pytest/coverage/mock, SQLAlchemy/Alembic/SQLModel, Boto3/Botocore, Pydantic, AI/ML libraries like HuggingFace and LangChain, and Python linters like Ruff/Black/Flake8).
