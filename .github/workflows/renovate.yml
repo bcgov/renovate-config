@@ -134,8 +134,10 @@ jobs:
 
 
           # Check for clear descriptions
-          UNDESCRIBED_RULES=$(grep -h '"description"' default.json 2>/dev/null | wc -l || echo "0")
-          TOTAL_RULES=$(grep -h '"packageRules"' default.json 2>/dev/null | wc -l || echo "0")
+          UNDESCRIBED_RULES=$(grep -ch '"description"' default.json 2>/dev/null || :)
+          UNDESCRIBED_RULES=${UNDESCRIBED_RULES:-0}
+          TOTAL_RULES=$(grep -ch '"packageRules"' default.json 2>/dev/null || :)
+          TOTAL_RULES=${TOTAL_RULES:-0}
           if [ "$UNDESCRIBED_RULES" -lt "$TOTAL_RULES" ]; then
             echo "⚠️  Some rules may be missing descriptions"
             echo "  Consider adding descriptions to all package rules"
@@ -219,7 +221,9 @@ jobs:
           REPOS="[${REPOS%,}]"
 
           tmp="$(mktemp)"
-          jq --argjson repos "$REPOS" '.repositories = $repos | . + {"dryRun": "full"}' renovate.json > "$tmp" && mv "$tmp" renovate.json
+          jq --argjson repos "$REPOS" '.repositories = $repos | . + {"dryRun": "full"}' renovate.json > "$tmp"
+          chmod 644 "$tmp"
+          mv "$tmp" renovate.json
 
       # Uses the image tag from Schema validation so Mend's bump applies here too.
       # -full includes uv and poetry. Do not set LOG_FILE: 44.131.3 exits before logging.
