@@ -169,11 +169,11 @@ jobs:
 
       - name: Lint Config for Duplicates
         run: |
-          node .github/scripts/lint_renovate_duplicates.mjs *.json
+          node .github/scripts/lint_renovate_duplicates.mjs ./*.json
 
       - name: Lint Config for Policy Violations
         run: |
-          node .github/scripts/lint_renovate_policy.mjs *.json
+          node .github/scripts/lint_renovate_policy.mjs ./*.json
           node --test .github/scripts/lint_renovate_policy.test.mjs
 
 
@@ -207,17 +207,19 @@ jobs:
 
         # Run Renovate, dry run
       - name: Renovate Dry-Run
+        env:
+          REPOS_INPUT: ${{ inputs.repos || env.pr_set }}
         run: |
           # Process repo list and add to config
-          IFS=', ' read -a INPUT <<< "${{ inputs.repos || env.pr_set }}"
+          IFS=', ' read -r -a INPUT <<< "$REPOS_INPUT"
+          REPOS=""
           for r in "${INPUT[@]}"; do
-            REPOS+="\"$r\","
+            [[ -n "$r" ]] && REPOS+="\"$r\","
           done
-          REPOS=${REPOS%,*}
-          cat <<< $(jq '. | .repositories = ['${REPOS}']' renovate.json) > renovate.json
+          REPOS="[${REPOS%,}]"
 
-          # Dry run
-          cat <<< $(jq '.+= {"dryRun": "full"}' renovate.json) > renovate.json
+          tmp="$(mktemp)"
+          jq --argjson repos "$REPOS" '.repositories = $repos | . + {"dryRun": "full"}' renovate.json > "$tmp" && mv "$tmp" renovate.json
 
       # Uses the image tag from Schema validation so Mend's bump applies here too.
       # -full includes uv and poetry. Do not set LOG_FILE: 44.131.3 exits before logging.
