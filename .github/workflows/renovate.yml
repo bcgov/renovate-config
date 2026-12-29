@@ -134,8 +134,10 @@ jobs:
 
 
           # Check for clear descriptions
-          UNDESCRIBED_RULES=$(grep -h '"description"' default.json 2>/dev/null | wc -l || echo "0")
-          TOTAL_RULES=$(grep -h '"packageRules"' default.json 2>/dev/null | wc -l || echo "0")
+          UNDESCRIBED_RULES=$(grep -ch '"description"' default.json 2>/dev/null || :)
+          UNDESCRIBED_RULES=${UNDESCRIBED_RULES:-0}
+          TOTAL_RULES=$(grep -ch '"packageRules"' default.json 2>/dev/null || :)
+          TOTAL_RULES=${TOTAL_RULES:-0}
           if [ "$UNDESCRIBED_RULES" -lt "$TOTAL_RULES" ]; then
             echo "⚠️  Some rules may be missing descriptions"
             echo "  Consider adding descriptions to all package rules"
@@ -169,11 +171,11 @@ jobs:
 
       - name: Lint Config for Duplicates
         run: |
-          node .github/scripts/lint_renovate_duplicates.mjs *.json
+          node .github/scripts/lint_renovate_duplicates.mjs ./*.json
 
       - name: Lint Config for Policy Violations
         run: |
-          node .github/scripts/lint_renovate_policy.mjs *.json
+          node .github/scripts/lint_renovate_policy.mjs ./*.json
           node --test .github/scripts/lint_renovate_policy.test.mjs
 
 
@@ -207,17 +209,21 @@ jobs:
 
         # Run Renovate, dry run
       - name: Renovate Dry-Run
+        env:
+          REPOS_INPUT: ${{ inputs.repos || env.pr_set }}
         run: |
           # Process repo list and add to config
-          IFS=', ' read -a INPUT <<< "${{ inputs.repos || env.pr_set }}"
+          IFS=', ' read -r -a INPUT <<< "$REPOS_INPUT"
+          REPOS=""
           for r in "${INPUT[@]}"; do
-            REPOS+="\"$r\","
+            [[ -n "$r" ]] && REPOS+="\"$r\","
           done
-          REPOS=${REPOS%,*}
-          cat <<< $(jq '. | .repositories = ['${REPOS}']' renovate.json) > renovate.json
+          REPOS="[${REPOS%,}]"
 
-          # Dry run
-          cat <<< $(jq '.+= {"dryRun": "full"}' renovate.json) > renovate.json
+          tmp="$(mktemp)"
+          jq --argjson repos "$REPOS" '.repositories = $repos | . + {"dryRun": "full"}' renovate.json > "$tmp"
+          chmod 644 "$tmp"
+          mv "$tmp" renovate.json
 
       # Uses the image tag from Schema validation so Mend's bump applies here too.
       # -full includes uv and poetry. Do not set LOG_FILE: 44.131.3 exits before logging.

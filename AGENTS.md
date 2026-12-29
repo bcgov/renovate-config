@@ -22,5 +22,5 @@ Repository facts for automated coding assistants. Teams may edit or remove this 
 - A release is a CalVer tag `YYYY.M.Patch` (third segment required). Downstream pins `github>bcgov/renovate-config#YYYY.M.Patch`. `release-reminder.yml` opens an issue when human commits to `default.json` are unreleased.
 
 ## Shared actions
-- `pr-validate.yml` calls `bcgov/quickstart-openshift-helpers`. `release-reminder.yml` calls `bcgov/actions/workflow-notifier`. Use shared actions and workflows as provided; don't copy or fork them.
+- `pr-validate.yml` calls `bcgov/actions/pr-validate`. `release-reminder.yml` calls `bcgov/actions/workflow-notifier`. Use shared actions and workflows as provided; don't copy or fork them.
 - Never pin `@main`. Pin bcgov shared actions to a published release SHA with a `# vX.Y.Z` comment.
